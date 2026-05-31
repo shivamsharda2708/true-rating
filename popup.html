@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>True Rating</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 300px;
+      font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+      font-size: 13px;
+      color: #222;
+      background: #fff;
+    }
+    header {
+      background: #1a7bbf;
+      color: #fff;
+      padding: 14px 16px 11px;
+    }
+    header h1 { font-size: 15px; font-weight: 700; }
+    header p  { font-size: 11px; opacity: 0.75; margin-top: 3px; }
+
+    .platforms {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+    }
+    .platforms h2 {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #1a7bbf;
+      margin-bottom: 8px;
+    }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .platform-chip {
+      background: #f0f8ff;
+      border: 1px solid #b3d8f5;
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #145f96;
+      text-align: center;
+    }
+
+    main { padding: 12px 16px; }
+
+    .section { margin-bottom: 13px; }
+    .section h2 {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #1a7bbf;
+      margin-bottom: 5px;
+    }
+    .section p { font-size: 12px; color: #444; line-height: 1.6; }
+    .section p em { color: #c47000; font-style: normal; font-weight: 600; }
+
+    .formula {
+      background: #f0f8ff;
+      border: 1px solid #b3d8f5;
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-family: "Courier New", monospace;
+      font-size: 10.5px;
+      color: #145f96;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 7px;
+      font-size: 11.5px;
+    }
+    th {
+      background: #e8f4fb;
+      color: #145f96;
+      font-weight: 700;
+      text-align: left;
+      padding: 4px 7px;
+    }
+    td { padding: 4px 7px; border-bottom: 1px solid #f0f0f0; color: #333; }
+    tr:last-child td { border-bottom: none; }
+    .g { color: #067D62; font-weight: 700; }
+    .y { color: #C79000; font-weight: 700; }
+    .r { color: #B12704; font-weight: 700; }
+
+    footer {
+      border-top: 1px solid #eee;
+      padding: 8px 16px;
+      font-size: 10px;
+      color: #999;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>True Rating</h1>
+  <p>Research-backed &middot; Works across all major shopping sites</p>
+</header>
+
+<div class="platforms">
+  <h2>Supported Platforms</h2>
+  <div class="platform-grid">
+    <div class="platform-chip">Amazon</div>
+    <div class="platform-chip">Flipkart</div>
+    <div class="platform-chip">Myntra</div>
+    <div class="platform-chip">Snapdeal</div>
+    <div class="platform-chip">Nykaa</div>
+    <div class="platform-chip">Meesho</div>
+    <div class="platform-chip">AJIO</div>
+  </div>
+</div>
+
+<main>
+
+  <div class="section">
+    <h2>Fix 1 — Negativity-Adjusted Mean</h2>
+    <p>
+      Negative reviews are <em>hardest to fake</em> and most honest.
+      So we give them more weight:
+    </p>
+    <div class="formula">5★×1.0 &nbsp; 4★×1.0 &nbsp; 3★×1.0 &nbsp; 2★×1.5 &nbsp; 1★×2.0</div>
+  </div>
+
+  <div class="section">
+    <h2>Fix 2 — Satisfaction Rate</h2>
+    <p>
+      Your brain naturally asks <em>"what % of buyers liked it?"</em>
+      — not "what's the decimal average?". So we show (4★+5★) % directly.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Fix 3 — Wilson Score Floor</h2>
+    <p>
+      Solid bar = <em>95% guaranteed</em>. Faded bar = observed but uncertain.
+      More reviews = smaller faded gap = more trustworthy.
+    </p>
+    <table>
+      <tr><th>Reviews</th><th>Observed</th><th>Floor</th></tr>
+      <tr><td>100</td>    <td>80%</td>    <td class="r">72%</td></tr>
+      <tr><td>1,000</td>  <td>80%</td>    <td class="y">77%</td></tr>
+      <tr><td>10,000</td> <td>80%</td>    <td class="g">79.2%</td></tr>
+      <tr><td>300,000</td><td>80%</td>    <td class="g">79.9%</td></tr>
+    </table>
+  </div>
+
+</main>
+
+<footer>Auto-detects platform &middot; Works on product pages</footer>
+
+</body>
+</html>

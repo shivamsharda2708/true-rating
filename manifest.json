@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "True Rating",
+  "version": "2.0.0",
+  "description": "Shows the real, research-backed rating on Amazon, Flipkart, Myntra, Snapdeal, Nykaa, Meesho and more.",
+  "permissions": [],
+  "host_permissions": [
+    "*://*.amazon.com/*",
+    "*://*.amazon.in/*",
+    "*://*.amazon.co.uk/*",
+    "*://*.amazon.ca/*",
+    "*://*.amazon.de/*",
+    "*://*.amazon.fr/*",
+    "*://*.amazon.it/*",
+    "*://*.amazon.es/*",
+    "*://*.amazon.co.jp/*",
+    "*://*.amazon.com.au/*",
+    "*://*.flipkart.com/*",
+    "*://*.myntra.com/*",
+    "*://*.snapdeal.com/*",
+    "*://*.nykaa.com/*",
+    "*://*.meesho.com/*",
+    "*://*.ajio.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.amazon.com/*",
+        "*://*.amazon.in/*",
+        "*://*.amazon.co.uk/*",
+        "*://*.amazon.ca/*",
+        "*://*.amazon.de/*",
+        "*://*.amazon.fr/*",
+        "*://*.amazon.it/*",
+        "*://*.amazon.es/*",
+        "*://*.amazon.co.jp/*",
+        "*://*.amazon.com.au/*",
+        "*://*.flipkart.com/*",
+        "*://*.myntra.com/*",
+        "*://*.snapdeal.com/*",
+        "*://*.nykaa.com/*",
+        "*://*.meesho.com/*",
+        "*://*.ajio.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "True Rating"
+  }
+}
